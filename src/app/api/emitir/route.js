@@ -12,7 +12,7 @@ export async function POST(request) {
   const cnpj = onlyDigits(data.prestadorCnpj);
   const tomador = onlyDigits(data.tomadorDocumento);
   const valor = Number(data.valor);
-  if (cnpj.length !== 14 || ![11, 14].includes(tomador.length) || !Number.isFinite(valor) || valor <= 0 || !String(data.descricao || '').trim() || !/^\d{7}$/.test(String(data.municipioIbge || ''))) return NextResponse.json({ error: 'Revise CNPJ, CPF/CNPJ do tomador, município, descrição e valor.' }, { status: 400 });
+  if (cnpj.length !== 14 || ![11, 14].includes(tomador.length) || !Number.isFinite(valor) || valor <= 0 || !String(data.descricao || '').trim() || !/^\d{7}$/.test(String(data.municipioIbge || '')) || !/^\d{6}$/.test(String(data.codigoServico || ''))) return NextResponse.json({ error: 'Revise CNPJ, CPF/CNPJ do tomador, município, código do serviço, descrição e valor.' }, { status: 400 });
   const base = process.env.NFSE_BRIDGE_URL.replace(/\/$/, '');
   if (!base.startsWith('https://')) return NextResponse.json({ error: 'A ponte fiscal deve usar HTTPS.' }, { status: 503 });
   try {
