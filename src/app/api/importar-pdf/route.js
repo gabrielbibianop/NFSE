@@ -10,7 +10,7 @@ function nextLine(text, label) {
 export async function POST(request) {
   const form = await request.formData();
   const file = form.get('file');
-  if (!file || file.type !== 'application/pdf' || file.size > 5 * 1024 * 1024) return NextResponse.json({ error: 'Escolha um PDF de até 5 MB.' }, { status: 400 });
+  if (!file || !(file.type === 'application/pdf' || /\.pdf$/i.test(file.name || '')) || file.size > 5 * 1024 * 1024) return NextResponse.json({ error: 'Escolha um PDF de até 5 MB.' }, { status: 400 });
   const buffer = Buffer.from(await file.arrayBuffer());
   if (buffer.subarray(0, 5).toString() !== '%PDF-') return NextResponse.json({ error: 'O arquivo não é um PDF válido.' }, { status: 400 });
   try {
