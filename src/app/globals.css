@@ -1,0 +1,10 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+html { scroll-behavior: smooth; }
+body { background: #f5f5f7; color: #1d1d1f; }
+input, textarea, select { font-size: 16px; }
+.field { @apply block w-full rounded-2xl border border-[#d2d2d7] bg-white px-4 py-3.5 text-[16px] text-[#1d1d1f] outline-none transition focus:border-[#0071e3] focus:ring-4 focus:ring-[#0071e3]/10; }
+.label { @apply mb-2 block text-sm font-semibold text-[#424245]; }
+.card { @apply rounded-[28px] border border-[#e5e5e7] bg-white shadow-[0_12px_38px_rgba(0,0,0,.035)]; }
+@media print { .no-print { display: none !important; } body { background: white; } }
